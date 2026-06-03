@@ -1,0 +1,35 @@
+---
+description: etf-tracker 目录下的脚本、配置与扩展约定
+globs: etf-tracker/**
+alwaysApply: false
+---
+
+# ETF Tracker 开发约定
+
+## 目录职责
+
+- `config/etf-tracker-pool.md` — ETF 池（含 Research Topic、Display Code）
+- `config/etf-tracker.yaml` — 追踪与写作参数
+- `config/etf-tracker-weekly.rules.md` — 周报内容边界
+- `config/etf-tracker-research.rules.md` — 资料检索硬性规则
+- `config/etf-tracker-writing.rules.md` — 点评写作硬性规则
+- `scripts/fetch_etf_data.py` — 近 N 日涨幅 + 持仓 JSON
+- `scripts/fetch_etf_holdings.py` — 持仓拉取与申万行业映射
+- `scripts/generate_weekly_report.py` — 周报 Markdown
+- `templates/etf-tracker-commentary-template.md` — 点评结构与范例
+- `data/cache/` — 申万行业映射缓存
+- `etf-tracker-reports/` — 周报与 `commentaries/` 点评
+
+## 工作流
+
+| 触发 | Skill | 输出 |
+|------|-------|------|
+| `/etf-weekly` | etf-weekly | `weekly-YYYY-MM-DD.md`（涨幅 + 前十大持仓） |
+| `/etf-commentary` | etf-commentary | `commentaries/{ticker}-commentary-*.md` |
+
+## 边界
+
+- 资料检索与点评正文：**禁止** ETF 名、基金名、成分股/公司名（「相关产品」行除外）
+- 周报可含持仓名称（数据报告，非行业点评）
+- 行情与持仓数据以 Python 脚本为准（AKShare 新浪 → 东财 → 可选 Tushare）
+- env 独立：`etf-tracker/config/etf-tracker.env`（`ENABLE_AKSHARE=1` 默认开启）

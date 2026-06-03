@@ -304,7 +304,7 @@ def render_themes(config: dict[str, Any], enabled: bool) -> str:
         blocks.append(f"### {name}")
         blocks.append("")
         blocks.append(f"- 关键词：{keywords or '未配置'}")
-        blocks.append("- 用 Claude Code WebSearch 进行主题新闻检索并在核实来源后写入。")
+        blocks.append("- 用 WebSearch 进行主题新闻检索并在核实来源后写入。")
         blocks.append("")
     return "\n".join(blocks).rstrip()
 
@@ -316,7 +316,7 @@ def render_sources(modules: dict[str, bool]) -> str:
     else:
         lines.append("- `fetch_macro_data.py`：当前配置已关闭宏观模块，本次未调用")
     lines.append(
-        "- 新闻部分：由 Claude Code 通过 WebSearch 补充，不能用本地行情接口替代"
+        "- 新闻部分：通过 WebSearch 工具补充，不能用本地行情接口替代"
     )
     lines.append("- 假设联动部分：由本地 hypothesis 文件扫描生成，结论需要人工确认")
     return "\n".join(lines)
@@ -700,7 +700,7 @@ def build_report(
         WEEKDAY=weekday,
         REPORT_NOTE=(
             "> 说明：本文件由本地脚本先生成数据骨架。新闻检索、原因分析与主题研究应由 "
-            "Claude Code 在运行 `/dw-today` 时通过 WebSearch 补充。"
+            "Cursor Agent 在运行 `/dw-today` 时通过 WebSearch 补充。"
         ),
         MARKET_OVERVIEW_TABLE=market_table,
         MARKET_SUMMARY=market_summary,

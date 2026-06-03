@@ -1,0 +1,61 @@
+# ETF Tracker 配置
+
+market: cn
+
+tracking:
+  lookback_days: 5          # 近一周 = 5 个交易日
+  holdings_top_n: 10
+
+modules:
+  weekly_change: true
+  top_holdings: true
+
+# 资料检索（原 research prompt）
+research:
+  event_count: 7            # 检索独立事件数量
+  materials_count: 3        # 写作时选用的材料篇数
+  locale: cn
+  forbid_in_output:
+    - ETF名称
+    - 基金名称
+    - 成分股名称
+    - 单一公司名
+  forbid_event_types:
+    - 单日单票波动描述
+    - 单一成分股事件
+    - 月度/年度统计数据堆砌
+  allowed_event_types:
+    - 政策
+    - 行业事件
+    - 宏观面影响
+
+# 点评写作（原 writing prompt + rules）
+writing:
+  max_words: 300
+  role: 证券研究所专业分析师
+  structure:
+    - 标题
+    - 总点
+    - 本周热点1
+    - 本周热点2
+    - 本周热点3
+  hotspot_heading_style: 每点开头为一句含两个分句的总结，尽量对称
+  tone_rules:
+    - 不要提及具体公司名
+    - 严格依据材料，不加主观判断，仅客观陈述
+    - 非专有名词换说法句式，不完全照抄材料
+    - 行情表述需美化，禁止使用「跌」字及相关直白表述
+
+reporting:
+  language: cn
+  commentary_subdir: commentaries
+
+data:
+  primary: akshare
+  akshare:
+    apis: [sina, em]
+  holdings_api: fund_portfolio_hold_em
+  industry:
+    standard: sw
+    cache_days: 7
+  tushare_fallback: false

@@ -40,4 +40,4 @@
 
 {SOURCES_SECTION}
 
-说明：本模板先由本地脚本生成结构化骨架，新闻与因果分析需要由 Claude Code 结合 WebSearch 补充。
+说明：本模板先由本地脚本生成结构化骨架，新闻与因果分析需要由 Cursor Agent 结合 WebSearch 补充。

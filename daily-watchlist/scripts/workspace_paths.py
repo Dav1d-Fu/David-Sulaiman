@@ -7,7 +7,6 @@ REPORTS_DIRNAME = "daily-watchlist-reports"
 HYPOTHESIS_DIRNAME = "hypothesis"
 PORTFOLIO_DIRNAME = "portfolio"
 JOURNAL_DIRNAME = "journal"
-ROOT_INTEGRATION_HEADING = "## Daily Watchlist"
 
 ENV_FILE_CANDIDATES = (
     "daily-watchlist.env",

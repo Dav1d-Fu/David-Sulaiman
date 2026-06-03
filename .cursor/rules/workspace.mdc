@@ -1,0 +1,41 @@
+---
+description: 工作区全局路由与 Daily Watchlist 约定
+alwaysApply: true
+---
+
+# Workspace Instructions
+
+## Python 环境
+
+运行各模块 `scripts/` 下 Python 脚本时使用 conda 环境 **AssetManagement**（`conda activate AssetManagement`）。
+
+## Daily Watchlist
+
+位于 `./daily-watchlist/`。
+
+| 用户意图 | Skill |
+|----------|-------|
+| `/dw-today`、生成今日监控 | `dw-today` |
+| `/dw-import`、导入 ticker | `dw-import` |
+| `/ht-new`、新建假设 | `ht-new` |
+| `/ht-status`、假设看板 | `ht-status` |
+| `/ht-trade`、记录交易 | `ht-trade` |
+
+路径：日报 `./daily-watchlist/daily-watchlist-reports/YYYY-MM/`；密钥 `./daily-watchlist/config/daily-watchlist.env`
+
+## ETF Tracker
+
+位于 `./etf-tracker/`。
+
+| 用户意图 | Skill |
+|----------|-------|
+| `/etf-weekly`、ETF 周报 | `etf-weekly` |
+| `/etf-commentary`、ETF 点评 | `etf-commentary` |
+
+路径：周报 `./etf-tracker/etf-tracker-reports/YYYY-MM/`；点评 `./etf-tracker/etf-tracker-reports/YYYY-MM/commentaries/`；密钥 `./etf-tracker/config/etf-tracker.env`
+
+## 必读配置
+
+Daily Watchlist：`daily-watchlist.yaml`、`daily-watchlist-watchlist.md`、`daily-watchlist.env`
+
+ETF Tracker：`etf-tracker.yaml`、`etf-tracker-pool.md`、`etf-tracker.env`

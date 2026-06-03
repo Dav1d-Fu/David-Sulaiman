@@ -1,0 +1,5 @@
+# ETF 周度追踪 - {DATE}（{WEEKDAY}）
+
+> 追踪区间：{PERIOD_START} ~ {PERIOD_END}（{LOOKBACK_DAYS} 个交易日）
+
+{ETF_SECTIONS}

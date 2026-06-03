@@ -1,0 +1,28 @@
+---
+description: daily-watchlist 目录下的脚本、配置与扩展约定
+globs: daily-watchlist/**
+alwaysApply: false
+---
+
+# Daily Watchlist 开发约定
+
+## 目录职责
+
+- `config/` — YAML、watchlist、投资规则、本地 env
+- `scripts/` — 数据抓取与报告生成（路径解析用 `scripts/workspace_paths.py`）
+- `templates/` — 报告、假设、日志 Markdown 模板
+- `portfolio/` — 持仓与交易 CSV；`journal/` 为交易日志
+- `hypothesis/` — 假设文件 `H{N}-{slug}.md`
+- `daily-watchlist-reports/` — 生成的日报（只读输出）
+
+## 扩展新功能
+
+1. 在 `config/` 增加或修改配置项
+2. 在 `scripts/` 编写或扩展 Python 脚本
+3. 在 `templates/` 更新输出结构（如需要）
+4. 在 `.cursor/skills/` 添加或更新对应 `SKILL.md`
+
+## 边界
+
+- Daily Watchlist 工作流不读写 `portfolio/holdings.csv`，除非通过 `/ht-trade`
+- 脚本从 `daily-watchlist/` 作为 workspace root 运行（`cd daily-watchlist && python scripts/...`）

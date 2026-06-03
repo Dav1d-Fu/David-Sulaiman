@@ -1,0 +1,9 @@
+daily-watchlist/config/daily-watchlist.env
+daily-watchlist/config/.env
+etf-tracker/config/etf-tracker.env
+etf-tracker/config/.env
+etf-tracker/data/cache/*.json
+__pycache__/
+*.pyc
+.DS_Store
+daily-watchlist/daily-watchlist-reports/.obsidian/workspace.json

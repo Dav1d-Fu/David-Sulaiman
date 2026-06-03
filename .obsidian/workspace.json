@@ -1,0 +1,190 @@
+{
+  "main": {
+    "id": "431a1f432bc0b77f",
+    "type": "split",
+    "children": [
+      {
+        "id": "a40b594f8c6b4b82",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "25f78c3d078b904d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "etf-tracker/etf-tracker-reports/2026-06/weekly-2026-06-03.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "weekly-2026-06-03"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "7fe3e6f0d8c1ca7c",
+    "type": "split",
+    "children": [
+      {
+        "id": "790e714693851bc4",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bb071f277d636b7c",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "321d09fb5c60a8ee",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "da0d3149456ee1b7",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "e393dfa2e4a38705",
+    "type": "split",
+    "children": [
+      {
+        "id": "9b68d99af806ecc6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1e68f27c56545e5d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "etf-tracker/etf-tracker-reports/2026-06/weekly-2026-06-03.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "weekly-2026-06-03 的反向链接列表"
+            }
+          },
+          {
+            "id": "18519c52ac8672d9",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "etf-tracker/etf-tracker-reports/2026-06/weekly-2026-06-03.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "weekly-2026-06-03 的出链列表"
+            }
+          },
+          {
+            "id": "6e9616635aafb48e",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "26217737a103e05c",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "7b5da3bbd00d6c70",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "etf-tracker/etf-tracker-reports/2026-06/weekly-2026-06-03.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "weekly-2026-06-03 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "25f78c3d078b904d",
+  "lastOpenFiles": [
+    "weekly-2026-06-03.pdf"
+  ]
+}
