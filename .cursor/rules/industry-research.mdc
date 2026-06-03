@@ -1,0 +1,46 @@
+---
+description: industry-research 目录下的脚本、知识库与扩展约定
+globs: industry-research/**
+alwaysApply: false
+---
+
+# Industry Research 开发约定
+
+## 目录职责
+
+- `config/industry-research.yaml` — PDF/Marker 配置、搜索模板、KB 读取上限、写作约束
+- `config/industry-research-research.rules.md` — WebSearch 规则
+- `config/industry-research-writing.rules.md` — 研报初稿结构、时序 KB、inline 引用
+- `notes/{topic}/expert-pdf/` — 专家 PDF 输入（建议 `YYYY.MM.DD.标题.pdf`）
+- `notes/{topic}/expert-md/` — Marker 输出（幂等，勿手改）
+- `notes/{topic}/expert/` — 可选手写专家笔记
+- `notes/{topic}/self/` — 报告后自动追加
+- `data/cache/kb-manifest-{topic}.json` — 知识库索引（含 sections、expert_timeline、latest_expert_md）
+- `data/cache/marker-tmp/{topic}/` — Marker 转换临时目录
+- `scripts/prepare_research.py` — convert + manifest
+- `scripts/generate_report_skeleton.py` — 报告骨架（七节含观点演进）
+- `reports/` — 研报初稿
+
+## 工作流
+
+| 触发 | Skill | 输出 |
+|------|-------|------|
+| `/industry-research {topic}` | industry-research | `reports/{YYYY-MM}/{topic}-{date}.md` |
+
+## 知识库时序
+
+- `latest_expert_md` — 定调当前判断（核心观点优先引用）
+- `expert_timeline` — report_date 升序，供观点演进复盘
+- `suggested_reading` — self → latest_expert_md 优先 → 其余 expert-md 降序 → expert/
+
+## 来源标记
+
+- `source_type: expert` — expert-pdf 转换 MD、expert 笔记
+- `source_type: self` — 历次研报核心观点摘录
+- frontmatter `converter: marker` — PDF 由 Marker 转换
+
+## 边界
+
+- 新 Agent 须重读 manifest（含 expert_timeline、latest_expert_md），不假设跨会话记忆
+- 必须先 skeleton 再成稿；正文 KB 引用须含 filename + §章节 + 行号
+- PDF 仅通过 `convert_pdfs.py`（Marker）转换：`expert-pdf` → `expert-md`

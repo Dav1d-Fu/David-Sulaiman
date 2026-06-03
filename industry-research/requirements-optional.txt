@@ -1,0 +1,5 @@
+# 在 conda 环境 AssetManagement 中按需安装：
+#   pip install -r requirements-optional.txt
+marker-pdf>=1.0.0
+pyyaml>=6.0
+python-dotenv>=1.0.0

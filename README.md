@@ -47,6 +47,7 @@ python scripts/check_setup.py
 | `/ht-trade` | 记录一笔交易 |
 | `/etf-weekly` | 生成 ETF 近一周涨幅 + 持仓周报 |
 | `/etf-commentary 159801` | 单只 ETF 行业点评 |
+| `/industry-research copper` | 行业深度研究初稿 |
 
 ---
 
@@ -79,6 +80,44 @@ python scripts/generate_weekly_report.py    # 近一周涨幅 + 前十大持仓
 
 ---
 
+## Industry Research（行业深度研究）
+
+```bash
+conda activate AssetManagement
+cd industry-research
+pip install -r requirements-optional.txt   # marker-pdf（首次运行会下载模型，M2 使用 MPS）
+python scripts/check_setup.py
+python scripts/prepare_research.py --topic copper
+python scripts/generate_report_skeleton.py --topic copper
+```
+
+| 你说 | 做什么 |
+|------|--------|
+| `/industry-research copper` | 基于知识库 + WebSearch 生成研报初稿（七节含观点演进） |
+| `/industry-research`（无 topic） | Agent 会先询问研究主题 |
+
+知识库分层：
+- **expert-pdf**：`notes/{topic}/expert-pdf/` 专家 PDF（建议 `YYYY.MM.DD.标题.pdf`）
+- **expert-md**：`notes/{topic}/expert-md/` Marker 自动转换 MD
+- **expert**：`notes/{topic}/expert/` 手写专家摘要（可选）
+- **self**：每次报告后 `append_kb_entry.py` 追加的核心观点摘录
+
+**时序阅读**：manifest 中 `latest_expert_md` 定调核心观点；`expert_timeline`（旧→新）供观点演进复盘。
+
+| 区域 | 路径 | 你可修改？ |
+|------|------|-----------|
+| 专家 PDF | `industry-research/notes/{topic}/expert-pdf/` | **主要输入** |
+| 转换 MD | `industry-research/notes/{topic}/expert-md/` | Marker 脚本输出 |
+| 专家笔记 | `industry-research/notes/{topic}/expert/` | 手动维护 |
+| 自有累积 | `industry-research/notes/{topic}/self/` | 脚本自动追加 |
+| 检索/写作规则 | `industry-research/config/industry-research-*.rules.md` | 工作流约束 |
+| 行为配置 | `industry-research/config/industry-research.yaml` | Marker、搜索模板、读取上限 |
+| 工作流 | `.cursor/skills/industry-research/` | Step-by-step SOP |
+
+**跨 Session**：新 Agent 无记忆，每次须重读 manifest（含 `expert_timeline`、`latest_expert_md`）；PDF 不会重复转换。
+
+---
+
 ## 目录地图
 
 ```
@@ -90,11 +129,13 @@ python scripts/generate_weekly_report.py    # 近一周涨幅 + 前十大持仓
 │   └── skills/               # Cursor 工作流（分步 SOP）
 └── daily-watchlist/          # 业务数据与脚本
     └── ...
-└── etf-tracker/              # ETF 周报（骨架）
-    ├── config/
+└── etf-tracker/              # ETF 周报
+    └── ...
+└── industry-research/        # 行业深度研究
+    ├── notes/
     ├── scripts/
     ├── templates/
-    └── etf-tracker-reports/
+    └── reports/
 ```
 
 ### 各区域说明
@@ -116,7 +157,7 @@ python scripts/generate_weekly_report.py    # 近一周涨幅 + 前十大持仓
 | 持仓/交易 | `daily-watchlist/portfolio/*.csv` | 交易与持仓记录 | 日常写入 |
 | 交易日志 | `daily-watchlist/portfolio/journal/` | 按日交易笔记 | 日常写入 |
 | 日报输出 | `daily-watchlist/daily-watchlist-reports/` | 生成的 Markdown 日报 | 只读输出 |
-| 行业研究占位 | `.cursor/skills/industry-research/` | 未来「报告阅读/行业脉络」skill | 待你实现 |
+| 行业研究 | `.cursor/skills/industry-research/` | PDF 知识库 + 研报初稿 | 已实现 |
 
 ---
 

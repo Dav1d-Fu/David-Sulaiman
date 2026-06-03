@@ -34,8 +34,20 @@ alwaysApply: true
 
 路径：周报 `./etf-tracker/etf-tracker-reports/YYYY-MM/`；点评 `./etf-tracker/etf-tracker-reports/YYYY-MM/commentaries/`；密钥 `./etf-tracker/config/etf-tracker.env`
 
+## Industry Research
+
+位于 `./industry-research/`。
+
+| 用户意图 | Skill |
+|----------|-------|
+| `/industry-research {topic}`、行业研究 | `industry-research` |
+
+路径：PDF `./industry-research/notes/{topic}/expert-pdf/`；报告 `./industry-research/reports/`；索引 `./industry-research/data/cache/`
+
 ## 必读配置
 
 Daily Watchlist：`daily-watchlist.yaml`、`daily-watchlist-watchlist.md`、`daily-watchlist.env`
 
 ETF Tracker：`etf-tracker.yaml`、`etf-tracker-pool.md`、`etf-tracker.env`
+
+Industry Research：`industry-research.yaml`、`industry-research-research.rules.md`、`industry-research-writing.rules.md`

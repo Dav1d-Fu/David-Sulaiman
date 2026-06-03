@@ -3,6 +3,9 @@ daily-watchlist/config/.env
 etf-tracker/config/etf-tracker.env
 etf-tracker/config/.env
 etf-tracker/data/cache/*.json
+industry-research/config/industry-research.env
+industry-research/config/.env
+industry-research/data/cache/*.json
 __pycache__/
 *.pyc
 .DS_Store
