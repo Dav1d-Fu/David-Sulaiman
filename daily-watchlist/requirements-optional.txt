@@ -1,0 +1,5 @@
+# 在 conda 环境 AssetManagement 中按需安装：
+#   pip install -r requirements-optional.txt
+yfinance>=0.2.40
+akshare>=1.14.0
+tushare>=1.4.0
